@@ -6,7 +6,6 @@ import {
   ListChecks,
   Plus,
   Sigma,
-  SquarePen,
   Trash,
 } from "lucide-react";
 import {
@@ -21,15 +20,9 @@ import {
 } from "../components/ui/alert-dialog";
 import { Badge } from "../components/ui/badge";
 import { Card, CardContent, CardHeader } from "../components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "../components/ui/dialog";
 import { Input } from "../components/ui/input";
 import { Separator } from "../components/ui/separator";
+import EditTask from "../components/edit-task";
 
 function Home() {
   return (
@@ -63,23 +56,8 @@ function Home() {
               <div className="w-1 h-full bg-green-300"></div>
               <p className="flex-1 px-2 text-sm">Estudar React</p>
               <div className="flex gap-2 items-center">
-                
-                {/* Obrigatoriamente tem que colocar DialogTitle quando se usa o componente Dialog. */}
-                <Dialog>
-                  {/* O asChild faz o componente pai aplicar seu comportamento no componente filho, usando ele como elemento principal. */}
-                  <DialogTrigger asChild>
-                    <SquarePen size={17} className="cursor-pointer" />
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>Editar tarefa</DialogTitle>
-                    </DialogHeader>
-                    <div className="flex gap-2">
-                      <Input placeholder="Editar tarefa" />
-                      <Button className="cursor-pointer">Editar</Button>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+
+                <EditTask />
                 <Trash size={17} className="cursor-pointer" />
               </div>
             </div>
