@@ -21,9 +21,15 @@ import {
 } from "../components/ui/alert-dialog";
 import { Badge } from "../components/ui/badge";
 import { Card, CardContent, CardHeader } from "../components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../components/ui/dialog";
 import { Input } from "../components/ui/input";
 import { Separator } from "../components/ui/separator";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../components/ui/dialog";
 
 function Home() {
   return (
@@ -57,21 +63,27 @@ function Home() {
               <div className="w-1 h-full bg-green-300"></div>
               <p className="flex-1 px-2 text-sm">Estudar React</p>
               <div className="flex gap-2 items-center">
-                <SquarePen size={17} className="cursor-pointer" />
+                
+                {/* Obrigatoriamente tem que colocar DialogTitle quando se usa o componente Dialog. */}
+                <Dialog>
+                  {/* O asChild faz o componente pai aplicar seu comportamento no componente filho, usando ele como elemento principal. */}
+                  <DialogTrigger asChild>
+                    <SquarePen size={17} className="cursor-pointer" />
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Editar tarefa</DialogTitle>
+                    </DialogHeader>
+                    <div className="flex gap-2">
+                      <Input placeholder="Editar tarefa" />
+                      <Button className="cursor-pointer">Editar</Button>
+                    </div>
+                  </DialogContent>
+                </Dialog>
                 <Trash size={17} className="cursor-pointer" />
               </div>
             </div>
           </div>
-
-          {/* Obrigatoriamente tem que colocar DialogTitle quando se usa o componente Dialog. */}
-          <Dialog>
-            <DialogTrigger>Abrir</DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>Editar tarefa</DialogTitle>
-              </DialogHeader>
-            </DialogContent>
-          </Dialog>
 
           {/* Rodape */}
           <div className="flex justify-between mt-4">
@@ -96,7 +108,8 @@ function Home() {
             <p className="text-xs">3 tarefas no total</p>
           </div>
 
-          {/* asChild é uma propriedade (props), que da as caracteristicas do AlertDialogTrigger para tudo que estiver dentro dele, como o button */}
+          {/* asChild faz o AlertDialogTrigger usar o Button como botão principal,
+          sem criar um botão extra. O asChild faz o componente pai aplicar seu comportamento no componente filho, usando ele como elemento principal. */}
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button>Abrir</Button>
