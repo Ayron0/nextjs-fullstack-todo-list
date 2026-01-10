@@ -9,7 +9,7 @@ datasource db {
 }
 
 model Tasks {
-  id String @id @default(cuid())
+  id Int @id @default(autoincrement())
   task String
-  done Boolean
+  done Boolean @default(false)
 }
