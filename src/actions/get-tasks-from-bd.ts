@@ -2,9 +2,12 @@
 import { prisma } from "../utils/prisma";
 
 export const getTasks = async() => {
-  const tasks = await prisma.tasks.findMany();
-  if(!tasks) return
-  console.log(tasks);
-  return tasks;
+  try {
+    const tasks = await prisma.tasks.findMany();
+    console.log(tasks);
+    return tasks;
+  } catch (error){
+    throw error
+  }
 
 }
